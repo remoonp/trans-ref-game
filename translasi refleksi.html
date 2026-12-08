@@ -1,0 +1,2298 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Negeri Koordinat — Pembelajaran & Game Translasi Refleksi SMA</title>
+  <style>
+    :root {
+      --bg-main: #0b1120;
+      --bg-card: #131c31;
+      --bg-card-2: #1b2640;
+      --border: #2a3958;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --cyan: #38bdf8;
+      --cyan-glow: rgba(56, 189, 248, 0.25);
+      --purple: #a855f7;
+      --purple-glow: rgba(168, 85, 247, 0.25);
+      --amber: #fbbf24;
+      --emerald: #22c55e;
+      --rose: #f43f5e;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #172546, var(--bg-main) 55%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    /* Header & Navigation */
+    header {
+      background: rgba(11, 17, 32, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      box-shadow: 0 0 18px var(--cyan-glow);
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .nav-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      padding: 0.5rem 0.9rem;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .nav-btn:hover {
+      color: var(--text-main);
+      background: var(--bg-card-2);
+    }
+
+    .nav-btn.active {
+      color: #fff;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(168, 85, 247, 0.22));
+      border-color: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan-glow);
+    }
+
+    .save-pill {
+      font-size: 0.78rem;
+      color: var(--emerald);
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Buttons */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .card-soft {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .grid-lab {
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr;
+      gap: 1.35rem;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .grid-2, .grid-lab {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    h1, h2, h3 {
+      line-height: 1.25;
+    }
+
+    .section-title {
+      font-size: 1.55rem;
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      margin-bottom: 1.35rem;
+      font-size: 0.96rem;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 0.65rem 1.15rem;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #7c3aed);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(56, 189, 248, 0.25);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.1);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #16a34a, #059669);
+      color: #fff;
+    }
+
+    .btn-amber {
+      background: linear-gradient(135deg, #d97706, #b45309);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      border-color: var(--cyan);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .btn-danger {
+      background: rgba(244, 63, 94, 0.15);
+      border: 1px solid rgba(244, 63, 94, 0.4);
+      color: #fda4af;
+    }
+
+    .btn-danger:hover {
+      background: rgba(244, 63, 94, 0.28);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .badge-cyan { background: rgba(56, 189, 248, 0.15); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); }
+    .badge-purple { background: rgba(168, 85, 247, 0.16); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.35); }
+    .badge-amber { background: rgba(251, 191, 36, 0.15); color: var(--amber); border: 1px solid rgba(251, 191, 36, 0.35); }
+    .badge-emerald { background: rgba(34, 197, 94, 0.15); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.35); }
+
+    /* Hero Banner */
+    .hero-banner {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.16), rgba(168, 85, 247, 0.16));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 18px;
+      padding: 1.75rem;
+      margin-bottom: 1.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--cyan);
+    }
+
+    /* Inputs & Sliders */
+    input[type="text"], input[type="number"], select, textarea {
+      background: #0b1222;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.55rem 0.75rem;
+      border-radius: 9px;
+      font-size: 0.95rem;
+      outline: none;
+      width: 100%;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 2px var(--cyan-glow);
+    }
+
+    .slider-row {
+      margin-bottom: 0.85rem;
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      margin-bottom: 0.25rem;
+      font-weight: 600;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--cyan);
+      cursor: pointer;
+    }
+
+    /* Formula Box */
+    .formula-box {
+      background: #090f1d;
+      border: 1px solid #233252;
+      border-left: 4px solid var(--cyan);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      font-family: 'Cambria Math', 'Times New Roman', serif;
+      font-size: 1.05rem;
+      margin: 0.8rem 0;
+    }
+
+    .math-highlight {
+      color: var(--amber);
+      font-weight: 700;
+    }
+
+    /* Canvas Container */
+    .canvas-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    canvas.coord-canvas {
+      width: 100%;
+      max-width: 500px;
+      aspect-ratio: 1 / 1;
+      background: #070d1a;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      cursor: crosshair;
+      touch-action: manipulation;
+      box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .canvas-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 4px;
+    }
+
+    /* Sub-tabs */
+    .subtabs {
+      display: inline-flex;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 0.3rem;
+      border-radius: 12px;
+      gap: 0.3rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .subtab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 0.5rem 1.1rem;
+      border-radius: 9px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .subtab-btn.active {
+      background: var(--cyan);
+      color: #082f49;
+    }
+
+    /* Table */
+    table.ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin-top: 0.75rem;
+    }
+
+    table.ref-table th, table.ref-table td {
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.7rem;
+      text-align: left;
+    }
+
+    table.ref-table th {
+      background: var(--bg-card-2);
+      color: var(--cyan);
+    }
+
+    /* Quiz Styling */
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+      transition: 0.18s;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      border-color: var(--cyan);
+      background: rgba(56, 189, 248, 0.09);
+    }
+
+    .quiz-option.correct {
+      border-color: var(--emerald);
+      background: rgba(34, 197, 94, 0.16);
+      color: #bbf7d0;
+    }
+
+    .quiz-option.wrong {
+      border-color: var(--rose);
+      background: rgba(244, 63, 94, 0.16);
+      color: #fecdd3;
+    }
+
+    .progress-bar-outer {
+      width: 100%;
+      height: 10px;
+      background: #0a1020;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-bar-inner {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--purple));
+      transition: width 0.35s ease;
+    }
+
+    /* Adventure World Map */
+    .world-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .level-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+      position: relative;
+      transition: 0.2s;
+    }
+
+    .level-card:hover:not(.locked) {
+      border-color: var(--cyan);
+      transform: translateY(-3px);
+    }
+
+    .level-card.locked {
+      opacity: 0.55;
+      filter: grayscale(0.5);
+    }
+
+    .level-card.boss {
+      border-color: rgba(244, 63, 94, 0.45);
+      background: linear-gradient(180deg, rgba(244, 63, 94, 0.08), var(--bg-card));
+    }
+
+    .stars {
+      color: var(--amber);
+      font-size: 1.15rem;
+      letter-spacing: 2px;
+    }
+
+    /* Battle Arena */
+    .arena-hud {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 1rem;
+      align-items: center;
+      margin-bottom: 1rem;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.9rem 1.1rem;
+    }
+
+    @media (max-width: 700px) {
+      .arena-hud {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    .hp-bar {
+      height: 12px;
+      background: #0b1120;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-top: 0.35rem;
+    }
+
+    .hp-fill-hero {
+      height: 100%;
+      background: linear-gradient(90deg, #22c55e, #4ade80);
+      transition: width 0.3s ease;
+    }
+
+    .hp-fill-enemy {
+      height: 100%;
+      background: linear-gradient(90deg, #f43f5e, #fb7185);
+      transition: width 0.3s ease;
+    }
+
+    .story-box {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.12), rgba(56, 189, 248, 0.08));
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      border-radius: 12px;
+      padding: 0.95rem 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    .coord-input-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin: 0.8rem 0;
+    }
+
+    .feedback-banner {
+      border-radius: 11px;
+      padding: 0.9rem 1rem;
+      margin-top: 0.85rem;
+      font-size: 0.92rem;
+    }
+
+    .feedback-ok {
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #dcfce7;
+    }
+
+    .feedback-err {
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      color: #ffe4e6;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      border: 1px solid var(--emerald);
+      color: #bbf7d0;
+      padding: 0.75rem 1.1rem;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      z-index: 100;
+      font-weight: 600;
+      font-size: 0.9rem;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        <div class="brand-icon">🧭</div>
+        <div>
+          <div>Negeri Koordinat</div>
+          <div style="font-size: 0.72rem; color: var(--text-muted); font-weight: 500;">Matematika SMA • Translasi &amp; Refleksi</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs">
+        <button class="nav-btn active" data-tab="home">🏠 Beranda</button>
+        <button class="nav-btn" data-tab="lab">🔬 Lab Konsep</button>
+        <button class="nav-btn" data-tab="quiz">📝 Uji Pemahaman</button>
+        <button class="nav-btn" data-tab="game">⚔️ Game Adventure</button>
+      </nav>
+
+      <div class="save-pill" id="saveStatusPill">
+        <span>💾</span>
+        <span id="saveStatusText">Siap</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== SECTION 1: BERANDA & SAVE MANAGER ==================== -->
+    <section id="sec-home" class="section active">
+      <div class="hero-banner">
+        <div style="max-width: 650px;">
+          <div class="badge badge-cyan" style="margin-bottom: 0.6rem;">✨ Media Pembelajaran Interaktif SMA</div>
+          <h1 style="font-size: 1.9rem; margin-bottom: 0.5rem;">Kuasai Translasi &amp; Refleksi Titik Sambil Berpetualang!</h1>
+          <p style="color: var(--text-muted); font-size: 0.97rem;">
+            Pelajari konsep pergeseran (translasi) dan pencerminan (refleksi) secara visual di bidang Kartesius, uji pemahamanmu, lalu taklukkan 5 dunia penuh teka-teki di <strong>Petualangan Negeri Koordinat</strong>. Seluruh progresmu tersimpan otomatis dan dapat dilanjutkan kapan saja.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.1rem;">
+            <button class="btn btn-primary" id="btnQuickResume">🚀 Mulai / Lanjutkan Petualangan</button>
+            <button class="btn btn-outline" onclick="switchTab('lab')">🔬 Eksplorasi Lab Konsep</button>
+            <button class="btn btn-outline" onclick="switchTab('quiz')">📝 Uji Pemahaman</button>
+          </div>
+        </div>
+
+        <div class="card-soft" style="min-width: 240px; text-align: center;">
+          <div style="font-size: 2.5rem; margin-bottom: 0.25rem;" id="heroAvatarDisplay">🧙‍♂️</div>
+          <div style="font-weight: 800; font-size: 1.1rem;" id="heroNameDisplay">Petualang Koordinat</div>
+          <div class="badge badge-purple" style="margin-top: 0.35rem;" id="heroTitleDisplay">Pemula Vektor</div>
+        </div>
+      </div>
+
+      <!-- Statistik Progres -->
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-label">Total XP Petualangan</div>
+          <div class="stat-value" id="statXP">0 XP</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Level Selesai</div>
+          <div class="stat-value" id="statLevels">0 / 5</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Bintang Terkumpul</div>
+          <div class="stat-value" style="color: var(--amber);" id="statStars">0 / 15 ★</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Skor Uji Pemahaman</div>
+          <div class="stat-value" style="color: var(--emerald);" id="statQuiz">Belum diuji</div>
+        </div>
+      </div>
+
+      <!-- Profil & Manajemen Save -->
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin-bottom: 0.75rem;">👤 Profil Petualang</h3>
+          <label style="font-size: 0.85rem; color: var(--text-muted); display: block; margin-bottom: 0.35rem;">Nama Petualang / Siswa</label>
+          <div style="display: flex; gap: 0.5rem; margin-bottom: 0.9rem;">
+            <input type="text" id="inputHeroName" placeholder="Masukkan namamu..." maxlength="24" />
+            <button class="btn btn-primary" onclick="saveProfileName()">Simpan</button>
+          </div>
+          <label style="font-size: 0.85rem; color: var(--text-muted); display: block; margin-bottom: 0.35rem;">Pilih Karakter Avatar</label>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <button class="btn btn-outline avatar-pick" onclick="setAvatar('🧙‍♂️')">🧙‍♂️ Penyihir</button>
+            <button class="btn btn-outline avatar-pick" onclick="setAvatar('🧝‍♀️')">🧝‍♀️ Pemanah</button>
+            <button class="btn btn-outline avatar-pick" onclick="setAvatar('🛡️')">🛡️ Ksatria</button>
+            <button class="btn btn-outline avatar-pick" onclick="setAvatar('🦊')">🦊 Rubah</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom: 0.5rem;">💾 Simpan &amp; Lanjutkan Kapan Saja</h3>
+          <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 0.85rem;">
+            Progres tersimpan otomatis di browser ini. Kamu juga bisa mengekspor kode cadangan (*backup*) agar bisa dilanjutkan di perangkat lain.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.85rem;">
+            <button class="btn btn-emerald" onclick="manualSaveNow()">💾 Simpan Sekarang</button>
+            <button class="btn btn-outline" onclick="exportSaveCode()">📤 Ekspor Kode Save</button>
+            <button class="btn btn-outline" onclick="toggleImportBox()">📥 Impor Kode Save</button>
+            <button class="btn btn-danger" onclick="resetAllProgress()">🗑️ Reset Progres</button>
+          </div>
+          <div id="saveTransferBox" style="display: none;">
+            <textarea id="saveCodeArea" rows="3" placeholder="Tempel kode save di sini untuk memuat progres..."></textarea>
+            <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
+              <button class="btn btn-primary" onclick="importSaveCode()">Muat Progres</button>
+              <button class="btn btn-outline" onclick="copySaveCode()">Salin Kode</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: LAB KONSEP INTERAKTIF ==================== -->
+    <section id="sec-lab" class="section">
+      <h2 class="section-title">🔬 Lab Konsep Interaktif</h2>
+      <p class="section-sub">Geser *slider* atau klik langsung pada bidang Kartesius untuk melihat bagaimana titik berubah akibat Translasi dan Refleksi.</p>
+
+      <div class="subtabs">
+        <button class="subtab-btn active" id="labTabTrans" onclick="setLabMode('translasi')">➡️ 1. Konsep Translasi</button>
+        <button class="subtab-btn" id="labTabRefl" onclick="setLabMode('refleksi')">🪞 2. Konsep Refleksi</button>
+      </div>
+
+      <div class="grid-lab">
+        <!-- Panel Kontrol & Teori -->
+        <div class="card" id="labPanelLeft">
+          <!-- Mode Translasi -->
+          <div id="labControlsTrans">
+            <div class="badge badge-cyan" style="margin-bottom: 0.5rem;">Pengenalan Translasi (Pergeseran)</div>
+            <h3 style="margin-bottom: 0.4rem;">Apa itu Translasi?</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.8rem;">
+              <strong>Translasi</strong> adalah transformasi geometri yang memindahkan setiap titik pada bidang dengan jarak dan arah tertentu tanpa mengubah bentuk atau orientasinya. Translasi dinyatakan dengan vektor pergeseran $T = \binom{a}{b}$:
+            </p>
+            <ul style="font-size: 0.88rem; color: var(--text-muted); padding-left: 1.2rem; margin-bottom: 0.7rem;">
+              <li><strong>$a$</strong>: pergeseran horizontal (positif ke kanan, negatif ke kiri).</li>
+              <li><strong>$b$</strong>: pergeseran vertikal (positif ke atas, negatif ke bawah).</li>
+            </ul>
+
+            <div class="formula-box">
+              A(x, y) &xrightarrow{T(a, b)} A'(x + a, y + b)
+            </div>
+
+            <div class="card-soft" style="margin-top: 0.9rem;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem;">
+                <strong>🎛️ Kontrol Interaktif</strong>
+                <button class="btn btn-outline" style="padding: 0.3rem 0.65rem; font-size: 0.8rem;" onclick="randomizeLab()">🎲 Acak</button>
+              </div>
+              <div class="slider-row">
+                <div class="slider-header"><span>Titik Awal x</span><span id="valTx" style="color: var(--cyan);">2</span></div>
+                <input type="range" id="rangeTx" min="-6" max="6" value="2" oninput="updateLab()" />
+              </div>
+              <div class="slider-row">
+                <div class="slider-header"><span>Titik Awal y</span><span id="valTy" style="color: var(--cyan);">1</span></div>
+                <input type="range" id="rangeTy" min="-6" max="6" value="1" oninput="updateLab()" />
+              </div>
+              <div class="slider-row">
+                <div class="slider-header"><span>Pergeseran a (Kiri/Kanan)</span><span id="valTa" style="color: var(--amber);">3</span></div>
+                <input type="range" id="rangeTa" min="-5" max="5" value="3" oninput="updateLab()" />
+              </div>
+              <div class="slider-row">
+                <div class="slider-header"><span>Pergeseran b (Bawah/Atas)</span><span id="valTb" style="color: var(--amber);">2</span></div>
+                <input type="range" id="rangeTb" min="-5" max="5" value="2" oninput="updateLab()" />
+              </div>
+            </div>
+
+            <div class="card-soft" style="margin-top: 0.85rem; border-color: rgba(56, 189, 248, 0.35);">
+              <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.3rem;">Perhitungan Langsung:</div>
+              <div id="liveCalcTrans" style="font-weight: 700; font-size: 0.98rem;"></div>
+            </div>
+          </div>
+
+          <!-- Mode Refleksi -->
+          <div id="labControlsRefl" style="display: none;">
+            <div class="badge badge-purple" style="margin-bottom: 0.5rem;">Pengenalan Refleksi (Pencerminan)</div>
+            <h3 style="margin-bottom: 0.4rem;">Apa itu Refleksi?</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+              <strong>Refleksi</strong> memindahkan setiap titik menggunakan sifat cermin datar: jarak titik asal ke cermin sama dengan jarak bayangan ke cermin, dan garis hubungnya tegak lurus terhadap cermin.
+            </p>
+
+            <label style="font-size: 0.85rem; font-weight: 700; display: block; margin-bottom: 0.35rem;">Pilih Jenis Cermin:</label>
+            <select id="reflTypeSelect" onchange="updateLab()">
+              <option value="x_axis">1. Sumbu-X (garis y = 0)</option>
+              <option value="y_axis">2. Sumbu-Y (garis x = 0)</option>
+              <option value="y_eq_x">3. Garis y = x</option>
+              <option value="y_eq_negx">4. Garis y = -x</option>
+              <option value="origin">5. Titik Asal O(0, 0)</option>
+              <option value="x_eq_h">6. Garis vertikal x = h</option>
+              <option value="y_eq_k">7. Garis horizontal y = k</option>
+            </select>
+
+            <div class="formula-box" id="reflFormulaBox">
+              A(x, y) &xrightarrow{Sumbu-X} A'(x, -y)
+            </div>
+
+            <div class="card-soft">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem;">
+                <strong>🎛️ Kontrol Titik &amp; Cermin</strong>
+                <button class="btn btn-outline" style="padding: 0.3rem 0.65rem; font-size: 0.8rem;" onclick="randomizeLab()">🎲 Acak</button>
+              </div>
+              <div class="slider-row">
+                <div class="slider-header"><span>Titik Awal x</span><span id="valRx" style="color: var(--cyan);">3</span></div>
+                <input type="range" id="rangeRx" min="-6" max="6" value="3" oninput="updateLab()" />
+              </div>
+              <div class="slider-row">
+                <div class="slider-header"><span>Titik Awal y</span><span id="valRy" style="color: var(--cyan);">2</span></div>
+                <input type="range" id="rangeRy" min="-6" max="6" value="2" oninput="updateLab()" />
+              </div>
+              <div class="slider-row" id="rowParamH" style="display: none;">
+                <div class="slider-header"><span>Nilai cermin x = h</span><span id="valRh" style="color: var(--amber);">1</span></div>
+                <input type="range" id="rangeRh" min="-4" max="4" value="1" oninput="updateLab()" />
+              </div>
+              <div class="slider-row" id="rowParamK" style="display: none;">
+                <div class="slider-header"><span>Nilai cermin y = k</span><span id="valRk" style="color: var(--amber);">1</span></div>
+                <input type="range" id="rangeRk" min="-4" max="4" value="1" oninput="updateLab()" />
+              </div>
+            </div>
+
+            <div class="card-soft" style="margin-top: 0.85rem; border-color: rgba(168, 85, 247, 0.4);">
+              <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.3rem;">Perhitungan Langsung:</div>
+              <div id="liveCalcRefl" style="font-weight: 700; font-size: 0.98rem;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel Canvas Visualisasi -->
+        <div class="card">
+          <div class="canvas-wrap">
+            <div style="font-size: 0.84rem; color: var(--text-muted);">💡 Tips: Klik langsung pada grafik di bawah untuk memindahkan Titik Awal <strong>A(x, y)</strong></div>
+            <canvas id="labCanvas" class="coord-canvas" width="500" height="500"></canvas>
+            <div class="canvas-legend">
+              <span><span class="legend-dot" style="background: var(--cyan);"></span>Titik Awal A</span>
+              <span><span class="legend-dot" style="background: var(--emerald);"></span>Bayangan A'</span>
+              <span><span class="legend-dot" style="background: var(--amber);"></span>Vektor / Garis Cermin</span>
+            </div>
+          </div>
+
+          <!-- Ringkasan Rumus Refleksi -->
+          <div style="margin-top: 1.15rem;">
+            <strong style="font-size: 0.92rem;">📚 Rangkuman Rumus Refleksi SMA:</strong>
+            <table class="ref-table">
+              <thead>
+                <tr><th>Refleksi Terhadap</th><th>Bayangan A'(x', y')</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Sumbu-X</td><td>(x, -y)</td></tr>
+                <tr><td>Sumbu-Y</td><td>(-x, y)</td></tr>
+                <tr><td>Garis y = x</td><td>(y, x)</td></tr>
+                <tr><td>Garis y = -x</td><td>(-y, -x)</td></tr>
+                <tr><td>Titik Asal O(0, 0)</td><td>(-x, -y)</td></tr>
+                <tr><td>Garis x = h</td><td>(2h - x, y)</td></tr>
+                <tr><td>Garis y = k</td><td>(x, 2k - y)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: UJI PEMAHAMAN SINGKAT ==================== -->
+    <section id="sec-quiz" class="section">
+      <h2 class="section-title">📝 Uji Pemahaman Materi Singkat</h2>
+      <p class="section-sub">Uji pemahaman konsep dasar Translasi dan Refleksi sebelum memulai petualangan! (8 soal)</p>
+
+      <div class="card" style="max-width: 780px; margin: 0 auto;" id="quizContainer">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4: GAME ADVENTURE ==================== -->
+    <section id="sec-game" class="section">
+      <!-- View A: World Map -->
+      <div id="gameWorldView">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.1rem;">
+          <div>
+            <h2 class="section-title">⚔️ Petualangan Negeri Koordinat</h2>
+            <p class="section-sub" style="margin-bottom: 0;">Taklukkan 5 kerajaan dengan kekuatan sihir Translasi &amp; Refleksi untuk memulihkan Kristal Kartesius!</p>
+          </div>
+          <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: var(--text-muted); background: var(--bg-card); padding: 0.5rem 0.85rem; border-radius: 10px; border: 1px solid var(--border); cursor: pointer;">
+            <input type="checkbox" id="toggleUnlockAll" style="width: auto;" onchange="toggleFreeMode()" />
+            Mode Bebas (Buka Semua Level)
+          </label>
+        </div>
+
+        <!-- Banner Lanjutkan Run Aktif jika ada -->
+        <div id="resumeBanner" class="story-box" style="display: none; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+          <div>
+            <div class="badge badge-amber" style="margin-bottom: 0.3rem;">⏳ Pertarungan Sedang Berlangsung</div>
+            <div id="resumeBannerText" style="font-weight: 700;"></div>
+          </div>
+          <div style="display: flex; gap: 0.5rem;">
+            <button class="btn btn-amber" onclick="resumeActiveRun()">▶️ Lanjutkan Sekarang</button>
+            <button class="btn btn-outline" onclick="abandonActiveRun()">Batalkan Run</button>
+          </div>
+        </div>
+
+        <div class="world-grid" id="worldMapGrid">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- View B: Gameplay Arena -->
+      <div id="gameArenaView" style="display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.9rem;">
+          <div>
+            <span class="badge badge-purple" id="arenaLevelBadge">Level 1</span>
+            <span class="badge badge-cyan" id="arenaStageBadge">Tahap 1 / 4</span>
+          </div>
+          <div style="display: flex; gap: 0.5rem;">
+            <button class="btn btn-outline" style="padding: 0.45rem 0.85rem; font-size: 0.85rem;" onclick="saveAndExitToMap()">💾 Simpan &amp; Kembali ke Peta</button>
+          </div>
+        </div>
+
+        <!-- Battle HUD -->
+        <div class="arena-hud">
+          <div>
+            <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 0.92rem;">
+              <span id="hudHeroName">🧙‍♂️ Petualang</span>
+              <span id="hudHeroHP" style="color: var(--emerald);">HP 3 / 3</span>
+            </div>
+            <div class="hp-bar"><div class="hp-fill-hero" id="hudHeroHPBar" style="width: 100%;"></div></div>
+          </div>
+
+          <div style="font-weight: 800; color: var(--amber); font-size: 1.1rem;">VS</div>
+
+          <div>
+            <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 0.92rem;">
+              <span id="hudEnemyName">👾 Penjaga</span>
+              <span id="hudEnemyHP" style="color: var(--rose);">Musuh 4 / 4</span>
+            </div>
+            <div class="hp-bar"><div class="hp-fill-enemy" id="hudEnemyHPBar" style="width: 100%;"></div></div>
+          </div>
+        </div>
+
+        <div class="grid-lab">
+          <!-- Left: Quest Prompt & Controls -->
+          <div class="card">
+            <div class="story-box">
+              <div style="font-size: 0.8rem; color: #d8b4fe; font-weight: 700; margin-bottom: 0.2rem;" id="arenaEnemyTitle">Penjaga Lembah</div>
+              <p id="arenaNarrative" style="font-size: 0.92rem;"></p>
+            </div>
+
+            <div style="margin-bottom: 0.75rem;">
+              <div class="badge badge-cyan" id="arenaSpellType" style="margin-bottom: 0.45rem;">Mantra Translasi</div>
+              <h3 id="arenaQuestionText" style="font-size: 1.1rem; line-height: 1.45;"></h3>
+            </div>
+
+            <div class="card-soft">
+              <div style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 0.4rem;">
+                🎯 <strong>Klik titik bayangan</strong> pada bidang Kartesius di samping, atau ketik koordinat jawabanmu:
+              </div>
+              <div class="coord-input-row">
+                <div>
+                  <label style="font-size: 0.8rem; color: var(--text-muted);">Koordinat x'</label>
+                  <input type="number" id="ansX" placeholder="contoh: 4" />
+                </div>
+                <div>
+                  <label style="font-size: 0.8rem; color: var(--text-muted);">Koordinat y'</label>
+                  <input type="number" id="ansY" placeholder="contoh: -2" />
+                </div>
+              </div>
+              <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+                <button class="btn btn-primary" id="btnCastSpell" onclick="submitGameAnswer()" style="flex: 1;">⚡ Lepaskan Mantra!</button>
+                <button class="btn btn-outline" id="btnHint" onclick="showGameHint()">💡 Petunjuk</button>
+              </div>
+              <div id="arenaHintBox" style="display: none; margin-top: 0.7rem; font-size: 0.86rem; color: var(--amber); background: rgba(251, 191, 36, 0.1); padding: 0.6rem 0.8rem; border-radius: 8px; border: 1px solid rgba(251, 191, 36, 0.3);"></div>
+            </div>
+
+            <div id="arenaFeedback" style="display: none;"></div>
+            <button class="btn btn-emerald" id="btnNextStage" onclick="advanceGameStage()" style="display: none; width: 100%; margin-top: 0.85rem;">➡️ Lanjut ke Tahap Berikutnya</button>
+          </div>
+
+          <!-- Right: Interactive Grid Canvas -->
+          <div class="card">
+            <div class="canvas-wrap">
+              <div style="font-size: 0.84rem; color: var(--text-muted);" id="arenaCanvasHint">Klik koordinat target pada peta untuk membidik mantra!</div>
+              <canvas id="gameCanvas" class="coord-canvas" width="500" height="500"></canvas>
+              <div class="canvas-legend">
+                <span><span class="legend-dot" style="background: var(--cyan);"></span>Posisi Awal A</span>
+                <span><span class="legend-dot" style="background: var(--purple);"></span>Bidikanmu</span>
+                <span><span class="legend-dot" style="background: var(--amber);"></span>Cermin / Vektor</span>
+                <span><span class="legend-dot" style="background: var(--emerald);"></span>Jawaban Benar</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- View C: Level Result Modal / Card -->
+      <div id="gameResultView" style="display: none;">
+        <div class="card" style="max-width: 600px; margin: 1rem auto; text-align: center;">
+          <div style="font-size: 3.4rem; margin-bottom: 0.5rem;" id="resIcon">🏆</div>
+          <h2 id="resTitle" style="font-size: 1.7rem; margin-bottom: 0.4rem;">Level Selesai!</h2>
+          <div class="stars" id="resStars" style="font-size: 2rem; margin-bottom: 0.6rem;">★★★</div>
+          <p id="resDesc" style="color: var(--text-muted); margin-bottom: 1.2rem;"></p>
+
+          <div class="stat-grid" style="margin-bottom: 1.2rem;">
+            <div class="stat-box">
+              <div class="stat-label">Jawaban Benar</div>
+              <div class="stat-value" id="resCorrect">4 / 4</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">XP Didapat</div>
+              <div class="stat-value" style="color: var(--amber);" id="resXP">+120 XP</div>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 0.65rem; justify-content: center; flex-wrap: wrap;">
+            <button class="btn btn-primary" onclick="returnToWorldMap()">🗺️ Kembali ke Peta Dunia</button>
+            <button class="btn btn-outline" id="btnRetryLevel" onclick="retryCurrentLevel()">🔄 Ulangi Level</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toastMsg">💾 Progres tersimpan otomatis!</div>
+
+  <script>
+    /* =========================================================================
+       1. STATE & SISTEM PENYIMPANAN PERSISTEN (LOCALSTORAGE)
+       ========================================================================= */
+    const STORAGE_KEY = 'negeri_koordinat_save_v1';
+
+    const DEFAULT_STATE = {
+      heroName: 'Petualang Koordinat',
+      avatar: '🧙‍♂️',
+      xp: 0,
+      freeMode: false,
+      quizBestScore: null,
+      unlockedLevel: 1,
+      levelStats: {
+        // levelId: { stars: 0..3, completed: bool, bestCorrect: 0 }
+      },
+      activeRun: null, // Menyimpan status pertarungan yang sedang berjalan agar bisa dilanjutkan kapan saja
+      lastSaved: null
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          levelStats: parsed.levelStats || {}
+        };
+      } catch (e) {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState(showToastMsg = false) {
+      state.lastSaved = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        updateSavePill();
+        updateHomeDashboard();
+        if (showToastMsg) showToast('💾 Progres berhasil disimpan!');
+      } catch (e) {
+        console.error('Gagal menyimpan ke localStorage', e);
+      }
+    }
+
+    function updateSavePill() {
+      const el = document.getElementById('saveStatusText');
+      el.textContent = state.lastSaved ? `Tersimpan ${state.lastSaved}` : 'Siap';
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toastMsg');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    /* =========================================================================
+       2. NAVIGASI TAB & DASHBOARD BERANDA
+       ========================================================================= */
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById(`sec-${tabName}`).classList.add('active');
+
+      if (tabName === 'lab') updateLab();
+      if (tabName === 'quiz') renderQuiz();
+      if (tabName === 'game') renderGameWorld();
+      if (tabName === 'home') updateHomeDashboard();
+    }
+
+    function getRankTitle(xp) {
+      if (xp >= 700) return '👑 Grandmaster Koordinat';
+      if (xp >= 450) return '🔮 Penyihir Geometri';
+      if (xp >= 250) return '⚔️ Ksatria Cermin';
+      if (xp >= 100) return '🧭 Penjelajah Vektor';
+      return '🌱 Pemula Vektor';
+    }
+
+    function updateHomeDashboard() {
+      document.getElementById('heroAvatarDisplay').textContent = state.avatar;
+      document.getElementById('heroNameDisplay').textContent = state.heroName;
+      document.getElementById('heroTitleDisplay').textContent = getRankTitle(state.xp);
+      document.getElementById('inputHeroName').value = state.heroName;
+
+      const completedCount = Object.values(state.levelStats).filter(l => l.completed).length;
+      const totalStars = Object.values(state.levelStats).reduce((sum, l) => sum + (l.stars || 0), 0);
+
+      document.getElementById('statXP').textContent = `${state.xp} XP`;
+      document.getElementById('statLevels').textContent = `${completedCount} / 5`;
+      document.getElementById('statStars').textContent = `${totalStars} / 15 ★`;
+      document.getElementById('statQuiz').textContent = state.quizBestScore !== null ? `${state.quizBestScore} / ${QUIZ_QUESTIONS.length}` : 'Belum diuji';
+
+      const resumeBtn = document.getElementById('btnQuickResume');
+      if (state.activeRun) {
+        resumeBtn.textContent = `▶️ Lanjutkan Level ${state.activeRun.levelId} (Tahap ${state.activeRun.stageIndex + 1})`;
+      } else {
+        resumeBtn.textContent = '🚀 Mulai Petualangan';
+      }
+    }
+
+    document.getElementById('btnQuickResume').addEventListener('click', () => {
+      switchTab('game');
+      if (state.activeRun) {
+        resumeActiveRun();
+      }
+    });
+
+    function saveProfileName() {
+      const val = document.getElementById('inputHeroName').value.trim();
+      if (!val) return;
+      state.heroName = val;
+      saveState(true);
+    }
+
+    function setAvatar(av) {
+      state.avatar = av;
+      saveState(true);
+    }
+
+    function manualSaveNow() {
+      saveState(true);
+    }
+
+    function toggleImportBox() {
+      const box = document.getElementById('saveTransferBox');
+      box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function exportSaveCode() {
+      const box = document.getElementById('saveTransferBox');
+      box.style.display = 'block';
+      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+      document.getElementById('saveCodeArea').value = encoded;
+      showToast('📤 Kode save dibuat! Silakan salin.');
+    }
+
+    function copySaveCode() {
+      const area = document.getElementById('saveCodeArea');
+      if (!area.value) return;
+      area.select();
+      navigator.clipboard?.writeText(area.value);
+      showToast('📋 Kode disalin ke clipboard!');
+    }
+
+    function importSaveCode() {
+      const area = document.getElementById('saveCodeArea').value.trim();
+      if (!area) return alert('Tempelkan kode save terlebih dahulu.');
+      try {
+        const decoded = decodeURIComponent(escape(atob(area)));
+        const parsed = JSON.parse(decoded);
+        if (!parsed || typeof parsed.xp !== 'number') throw new Error('Invalid');
+        state = { ...structuredClone(DEFAULT_STATE), ...parsed };
+        saveState(true);
+        document.getElementById('saveTransferBox').style.display = 'none';
+        alert('Progres berhasil dimuat!');
+      } catch (e) {
+        alert('Kode save tidak valid atau rusak.');
+      }
+    }
+
+    function resetAllProgress() {
+      if (confirm('Yakin ingin menghapus seluruh progres permainan, skor kuis, dan XP?')) {
+        state = structuredClone(DEFAULT_STATE);
+        saveState(true);
+        renderGameWorld();
+        resetQuiz();
+      }
+    }
+
+    /* =========================================================================
+       3. UTILITAS GAMBAR BIDANG KARTESIUS (HTML5 CANVAS)
+       ========================================================================= */
+    const GRID_MIN = -8;
+    const GRID_MAX = 8;
+
+    function coordToPixel(canvas, x, y) {
+      const pad = 28;
+      const usable = canvas.width - pad * 2;
+      const span = GRID_MAX - GRID_MIN;
+      const px = pad + ((x - GRID_MIN) / span) * usable;
+      const py = pad + ((GRID_MAX - y) / span) * usable;
+      return { px, py };
+    }
+
+    function pixelToCoord(canvas, clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      const cx = (clientX - rect.left) * scaleX;
+      const cy = (clientY - rect.top) * scaleY;
+
+      const pad = 28;
+      const usable = canvas.width - pad * 2;
+      const span = GRID_MAX - GRID_MIN;
+
+      const x = Math.round(GRID_MIN + ((cx - pad) / usable) * span);
+      const y = Math.round(GRID_MAX - ((cy - pad) / usable) * span);
+      return {
+        x: Math.max(GRID_MIN, Math.min(GRID_MAX, x)),
+        y: Math.max(GRID_MIN, Math.min(GRID_MAX, y))
+      };
+    }
+
+    function drawBaseGrid(ctx, canvas) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Background subtle gradient
+      ctx.fillStyle = '#070d1a';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Grid lines
+      for (let i = GRID_MIN; i <= GRID_MAX; i++) {
+        const pVert = coordToPixel(canvas, i, 0);
+        const pHoriz = coordToPixel(canvas, 0, i);
+        const top = coordToPixel(canvas, i, GRID_MAX);
+        const bot = coordToPixel(canvas, i, GRID_MIN);
+        const left = coordToPixel(canvas, GRID_MIN, i);
+        const right = coordToPixel(canvas, GRID_MAX, i);
+
+        // Vertical line
+        ctx.beginPath();
+        ctx.strokeStyle = i === 0 ? '#64748b' : 'rgba(51, 65, 85, 0.45)';
+        ctx.lineWidth = i === 0 ? 2 : 1;
+        ctx.moveTo(top.px, top.py);
+        ctx.lineTo(bot.px, bot.py);
+        ctx.stroke();
+
+        // Horizontal line
+        ctx.beginPath();
+        ctx.strokeStyle = i === 0 ? '#64748b' : 'rgba(51, 65, 85, 0.45)';
+        ctx.lineWidth = i === 0 ? 2 : 1;
+        ctx.moveTo(left.px, left.py);
+        ctx.lineTo(right.px, right.py);
+        ctx.stroke();
+
+        // Axis numbers
+        if (i !== 0 && i % 2 === 0) {
+          ctx.fillStyle = '#94a3b8';
+          ctx.font = '11px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(i, pVert.px, pVert.py + 14);
+          ctx.textAlign = 'right';
+          ctx.fillText(i, pHoriz.px - 6, pHoriz.py + 4);
+        }
+      }
+
+      // Origin & axis labels
+      const org = coordToPixel(canvas, 0, 0);
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = 'bold 11px sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('0', org.px - 5, org.py + 13);
+
+      const xEnd = coordToPixel(canvas, GRID_MAX, 0);
+      const yEnd = coordToPixel(canvas, 0, GRID_MAX);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('X', xEnd.px + 6, xEnd.py + 4);
+      ctx.textAlign = 'center';
+      ctx.fillText('Y', yEnd.px, yEnd.py - 8);
+    }
+
+    function drawPoint(ctx, canvas, x, y, color, label, radius = 7) {
+      const { px, py } = coordToPixel(canvas, x, y);
+      // Glow
+      ctx.beginPath();
+      ctx.arc(px, py, radius + 5, 0, Math.PI * 2);
+      ctx.fillStyle = color + '33';
+      ctx.fill();
+
+      // Core dot
+      ctx.beginPath();
+      ctx.arc(px, py, radius, 0, Math.PI * 2);
+      ctx.fillStyle = color;
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#ffffff';
+      ctx.stroke();
+
+      // Label badge
+      if (label) {
+        ctx.font = 'bold 12px sans-serif';
+        const textW = ctx.measureText(label).width;
+        const lx = x >= 5 ? px - textW - 14 : px + 10;
+        const ly = y >= 6 ? py + 20 : py - 10;
+        ctx.fillStyle = 'rgba(11, 17, 32, 0.85)';
+        ctx.fillRect(lx - 4, ly - 13, textW + 8, 17);
+        ctx.fillStyle = '#f8fafc';
+        ctx.textAlign = 'left';
+        ctx.fillText(label, lx, ly);
+      }
+    }
+
+    function drawArrow(ctx, canvas, x1, y1, x2, y2, color, dashed = false) {
+      const p1 = coordToPixel(canvas, x1, y1);
+      const p2 = coordToPixel(canvas, x2, y2);
+      const angle = Math.atan2(p2.py - p1.py, p2.px - p1.px);
+      const dist = Math.hypot(p2.px - p1.px, p2.py - p1.py);
+      if (dist < 2) return;
+
+      ctx.save();
+      ctx.beginPath();
+      if (dashed) ctx.setLineDash([6, 5]);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2.5;
+      ctx.moveTo(p1.px, p1.py);
+      ctx.lineTo(p2.px, p2.py);
+      ctx.stroke();
+      ctx.restore();
+
+      // Arrowhead
+      const headLen = 10;
+      ctx.beginPath();
+      ctx.fillStyle = color;
+      ctx.moveTo(p2.px, p2.py);
+      ctx.lineTo(p2.px - headLen * Math.cos(angle - Math.PI / 6), p2.py - headLen * Math.sin(angle - Math.PI / 6));
+      ctx.lineTo(p2.px - headLen * Math.cos(angle + Math.PI / 6), p2.py - headLen * Math.sin(angle + Math.PI / 6));
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function drawMirrorLine(ctx, canvas, type, param = 0) {
+      ctx.save();
+      ctx.strokeStyle = '#fbbf24';
+      ctx.lineWidth = 2.5;
+      ctx.setLineDash([7, 5]);
+
+      let p1, p2, labelText = '';
+      if (type === 'x_axis') {
+        p1 = coordToPixel(canvas, GRID_MIN, 0);
+        p2 = coordToPixel(canvas, GRID_MAX, 0);
+        labelText = 'Cermin Sumbu-X';
+      } else if (type === 'y_axis') {
+        p1 = coordToPixel(canvas, 0, GRID_MIN);
+        p2 = coordToPixel(canvas, 0, GRID_MAX);
+        labelText = 'Cermin Sumbu-Y';
+      } else if (type === 'y_eq_x') {
+        p1 = coordToPixel(canvas, GRID_MIN, GRID_MIN);
+        p2 = coordToPixel(canvas, GRID_MAX, GRID_MAX);
+        labelText = 'y = x';
+      } else if (type === 'y_eq_negx') {
+        p1 = coordToPixel(canvas, GRID_MIN, GRID_MAX);
+        p2 = coordToPixel(canvas, GRID_MAX, GRID_MIN);
+        labelText = 'y = -x';
+      } else if (type === 'x_eq_h') {
+        p1 = coordToPixel(canvas, param, GRID_MIN);
+        p2 = coordToPixel(canvas, param, GRID_MAX);
+        labelText = `x = ${param}`;
+      } else if (type === 'y_eq_k') {
+        p1 = coordToPixel(canvas, GRID_MIN, param);
+        p2 = coordToPixel(canvas, GRID_MAX, param);
+        labelText = `y = ${param}`;
+      } else if (type === 'origin') {
+        const o = coordToPixel(canvas, 0, 0);
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        ctx.arc(o.px, o.py, 9, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = 'bold 11px sans-serif';
+        ctx.fillText('Cermin O(0,0)', o.px + 12, o.py - 10);
+        ctx.restore();
+        return;
+      }
+
+      if (p1 && p2) {
+        ctx.beginPath();
+        ctx.moveTo(p1.px, p1.py);
+        ctx.lineTo(p2.px, p2.py);
+        ctx.stroke();
+
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = 'bold 11px sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(labelText, Math.min(p1.px, p2.px) + 6, Math.min(p1.py, p2.py) + 16);
+      }
+      ctx.restore();
+    }
+
+    function drawDashedConnector(ctx, canvas, x1, y1, x2, y2, color = '#94a3b8') {
+      const p1 = coordToPixel(canvas, x1, y1);
+      const p2 = coordToPixel(canvas, x2, y2);
+      ctx.save();
+      ctx.beginPath();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.6;
+      ctx.moveTo(p1.px, p1.py);
+      ctx.lineTo(p2.px, p2.py);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    /* =========================================================================
+       4. LAB KONSEP INTERAKTIF
+       ========================================================================= */
+    let labMode = 'translasi';
+    const labCanvas = document.getElementById('labCanvas');
+    const labCtx = labCanvas.getContext('2d');
+
+    function setLabMode(mode) {
+      labMode = mode;
+      document.getElementById('labTabTrans').classList.toggle('active', mode === 'translasi');
+      document.getElementById('labTabRefl').classList.toggle('active', mode === 'refleksi');
+      document.getElementById('labControlsTrans').style.display = mode === 'translasi' ? 'block' : 'none';
+      document.getElementById('labControlsRefl').style.display = mode === 'refleksi' ? 'block' : 'none';
+      updateLab();
+    }
+
+    function computeReflection(x, y, type, param = 0) {
+      switch (type) {
+        case 'x_axis': return { nx: x, ny: -y };
+        case 'y_axis': return { nx: -x, ny: y };
+        case 'y_eq_x': return { nx: y, ny: x };
+        case 'y_eq_negx': return { nx: -y, ny: -x };
+        case 'origin': return { nx: -x, ny: -y };
+        case 'x_eq_h': return { nx: 2 * param - x, ny: y };
+        case 'y_eq_k': return { nx: x, ny: 2 * param - y };
+      }
+      return { nx: x, ny: y };
+    }
+
+    function randomizeLab() {
+      const rInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+      if (labMode === 'translasi') {
+        document.getElementById('rangeTx').value = rInt(-4, 4);
+        document.getElementById('rangeTy').value = rInt(-4, 4);
+        document.getElementById('rangeTa').value = rInt(-4, 4);
+        document.getElementById('rangeTb').value = rInt(-4, 4);
+      } else {
+        document.getElementById('rangeRx').value = rInt(-5, 5);
+        document.getElementById('rangeRy').value = rInt(-5, 5);
+        document.getElementById('rangeRh').value = rInt(-3, 3);
+        document.getElementById('rangeRk').value = rInt(-3, 3);
+      }
+      updateLab();
+    }
+
+    function updateLab() {
+      drawBaseGrid(labCtx, labCanvas);
+
+      if (labMode === 'translasi') {
+        const x = +document.getElementById('rangeTx').value;
+        const y = +document.getElementById('rangeTy').value;
+        const a = +document.getElementById('rangeTa').value;
+        const b = +document.getElementById('rangeTb').value;
+        const nx = x + a;
+        const ny = y + b;
+
+        document.getElementById('valTx').textContent = x;
+        document.getElementById('valTy').textContent = y;
+        document.getElementById('valTa').textContent = a;
+        document.getElementById('valTb').textContent = b;
+
+        document.getElementById('liveCalcTrans').innerHTML = `
+          A(${x}, ${y}) + T(${a}, ${b})<br>
+          x' = ${x} + (${a}) = <span style="color:var(--emerald)">${nx}</span>, &nbsp;
+          y' = ${y} + (${b}) = <span style="color:var(--emerald)">${ny}</span><br>
+          Jadi bayangannya adalah <span style="color:var(--emerald)">A'(${nx}, ${ny})</span>
+        `;
+
+        // Gambar garis bantu komponen horizontal & vertikal
+        drawDashedConnector(labCtx, labCanvas, x, y, x + a, y, '#fbbf24');
+        drawDashedConnector(labCtx, labCanvas, x + a, y, nx, ny, '#fbbf24');
+        drawArrow(labCtx, labCanvas, x, y, nx, ny, '#fbbf24', false);
+        drawPoint(labCtx, labCanvas, x, y, '#38bdf8', `A(${x},${y})`);
+        drawPoint(labCtx, labCanvas, nx, ny, '#22c55e', `A'(${nx},${ny})`);
+      } else {
+        const x = +document.getElementById('rangeRx').value;
+        const y = +document.getElementById('rangeRy').value;
+        const type = document.getElementById('reflTypeSelect').value;
+        const h = +document.getElementById('rangeRh').value;
+        const k = +document.getElementById('rangeRk').value;
+
+        document.getElementById('valRx').textContent = x;
+        document.getElementById('valRy').textContent = y;
+        document.getElementById('valRh').textContent = h;
+        document.getElementById('valRk').textContent = k;
+
+        document.getElementById('rowParamH').style.display = type === 'x_eq_h' ? 'block' : 'none';
+        document.getElementById('rowParamK').style.display = type === 'y_eq_k' ? 'block' : 'none';
+
+        const param = type === 'x_eq_h' ? h : (type === 'y_eq_k' ? k : 0);
+        const { nx, ny } = computeReflection(x, y, type, param);
+
+        const formulas = {
+          x_axis: `A(x, y) → A'(x, -y)`,
+          y_axis: `A(x, y) → A'(-x, y)`,
+          y_eq_x: `A(x, y) → A'(y, x)`,
+          y_eq_negx: `A(x, y) → A'(-y, -x)`,
+          origin: `A(x, y) → A'(-x, -y)`,
+          x_eq_h: `A(x, y) → A'(2h - x, y) &nbsp;|&nbsp; h = ${h}`,
+          y_eq_k: `A(x, y) → A'(x, 2k - y) &nbsp;|&nbsp; k = ${k}`
+        };
+        document.getElementById('reflFormulaBox').innerHTML = formulas[type];
+
+        let detail = '';
+        if (type === 'x_eq_h') {
+          detail = `x' = 2(${h}) - (${x}) = ${2 * h} - (${x}) = <span style="color:var(--emerald)">${nx}</span>, &nbsp; y' = <span style="color:var(--emerald)">${ny}</span>`;
+        } else if (type === 'y_eq_k') {
+          detail = `x' = <span style="color:var(--emerald)">${nx}</span>, &nbsp; y' = 2(${k}) - (${y}) = ${2 * k} - (${y}) = <span style="color:var(--emerald)">${ny}</span>`;
+        } else {
+          detail = `A(${x}, ${y}) dicerminkan → <span style="color:var(--emerald)">A'(${nx}, ${ny})</span>`;
+        }
+        document.getElementById('liveCalcRefl').innerHTML = detail;
+
+        drawMirrorLine(labCtx, labCanvas, type, param);
+        drawDashedConnector(labCtx, labCanvas, x, y, nx, ny, '#94a3b8');
+        drawPoint(labCtx, labCanvas, x, y, '#38bdf8', `A(${x},${y})`);
+        drawPoint(labCtx, labCanvas, nx, ny, '#22c55e', `A'(${nx},${ny})`);
+      }
+    }
+
+    labCanvas.addEventListener('click', (e) => {
+      const { x, y } = pixelToCoord(labCanvas, e.clientX, e.clientY);
+      const cx = Math.max(-6, Math.min(6, x));
+      const cy = Math.max(-6, Math.min(6, y));
+      if (labMode === 'translasi') {
+        document.getElementById('rangeTx').value = cx;
+        document.getElementById('rangeTy').value = cy;
+      } else {
+        document.getElementById('rangeRx').value = cx;
+        document.getElementById('rangeRy').value = cy;
+      }
+      updateLab();
+    });
+
+    /* =========================================================================
+       5. UJI PEMAHAMAN MATERI SINGKAT
+       ========================================================================= */
+    const QUIZ_QUESTIONS = [
+      {
+        q: 'Jika suatu titik ditranslasikan oleh vektor T = (-4, 5), bagaimana arah pergeserannya pada bidang Kartesius?',
+        opts: [
+          '4 satuan ke kanan, 5 satuan ke bawah',
+          '4 satuan ke kiri, 5 satuan ke atas',
+          '4 satuan ke kiri, 5 satuan ke bawah',
+          '5 satuan ke kiri, 4 satuan ke atas'
+        ],
+        ans: 1,
+        exp: 'Komponen a = -4 (negatif) berarti bergeser 4 satuan ke kiri. Komponen b = 5 (positif) berarti bergeser 5 satuan ke atas.'
+      },
+      {
+        q: 'Titik P(3, -2) ditranslasikan oleh T(4, 6). Koordinat bayangan P\' adalah...',
+        opts: ['(7, 4)', '(-1, -8)', '(7, -8)', '(1, 4)'],
+        ans: 0,
+        exp: 'P\' = (3 + 4, -2 + 6) = (7, 4).'
+      },
+      {
+        q: 'Titik A(2, 5) digeser oleh translasi T sehingga bayangannya menjadi A\'(6, 1). Vektor translasi T adalah...',
+        opts: ['T(4, 4)', 'T(8, 6)', 'T(4, -4)', 'T(-4, 4)'],
+        ans: 2,
+        exp: 'T = A\' - A = (6 - 2, 1 - 5) = (4, -4).'
+      },
+      {
+        q: 'Bayangan titik B(-5, 7) jika dicerminkan terhadap Sumbu-X adalah...',
+        opts: ['(5, 7)', '(-5, -7)', '(5, -7)', '(7, -5)'],
+        ans: 1,
+        exp: 'Refleksi terhadap Sumbu-X mengubah tanda y: (x, y) → (x, -y). Maka (-5, 7) → (-5, -7).'
+      },
+      {
+        q: 'Titik C(4, -9) direfleksikan terhadap garis y = x. Bayangan titik C adalah...',
+        opts: ['(-4, 9)', '(9, -4)', '(-9, 4)', '(-9, -4)'],
+        ans: 2,
+        exp: 'Refleksi terhadap garis y = x menukar posisi x dan y: (x, y) → (y, x). Maka (4, -9) → (-9, 4).'
+      },
+      {
+        q: 'Bayangan titik D(3, -6) hasil pencerminan terhadap garis y = -x adalah...',
+        opts: ['(6, -3)', '(-6, 3)', '(-3, 6)', '(3, 6)'],
+        ans: 0,
+        exp: 'Refleksi terhadap garis y = -x membalik posisi sekaligus tandanya: (x, y) → (-y, -x). Maka (3, -6) → (6, -3).'
+      },
+      {
+        q: 'Titik E(2, 5) dicerminkan terhadap garis x = 4. Koordinat bayangan E\' adalah...',
+        opts: ['(6, 5)', '(2, 3)', '(8, 5)', '(-2, 5)'],
+        ans: 0,
+        exp: 'Rumus cermin x = h adalah (2h - x, y). Jadi x\' = 2(4) - 2 = 6, dan y\' = 5. Bayangannya (6, 5).'
+      },
+      {
+        q: 'Titik F(-3, 1) dicerminkan terhadap garis y = 3. Koordinat bayangan F\' adalah...',
+        opts: ['(9, 1)', '(-3, -5)', '(-3, 5)', '(3, 5)'],
+        ans: 2,
+        exp: 'Rumus cermin y = k adalah (x, 2k - y). Jadi x\' = -3 dan y\' = 2(3) - 1 = 5. Bayangannya (-3, 5).'
+      }
+    ];
+
+    let quizState = { idx: 0, score: 0, answered: false, finished: false };
+
+    function resetQuiz() {
+      quizState = { idx: 0, score: 0, answered: false, finished: false };
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      if (quizState.finished) {
+        const pct = Math.round((quizState.score / QUIZ_QUESTIONS.length) * 100);
+        const msg = pct >= 75 ? 'Hebat! Kamu sudah siap bertualang di Negeri Koordinat!' : 'Bagus! Coba tinjau kembali Lab Konsep jika ingin nilai sempurna.';
+        container.innerHTML = `
+          <div style="text-align:center; padding: 1rem 0;">
+            <div style="font-size: 3rem; margin-bottom: 0.5rem;">${pct >= 75 ? '🎓' : '📘'}</div>
+            <h2>Uji Pemahaman Selesai!</h2>
+            <div style="font-size: 2.2rem; font-weight: 800; color: var(--cyan); margin: 0.5rem 0;">${quizState.score} / ${QUIZ_QUESTIONS.length} (${pct}%)</div>
+            <p style="color: var(--text-muted); margin-bottom: 1.25rem;">${msg}</p>
+            <div style="display:flex; gap:0.6rem; justify-content:center; flex-wrap:wrap;">
+              <button class="btn btn-primary" onclick="switchTab('game')">⚔️ Lanjut ke Game Adventure</button>
+              <button class="btn btn-outline" onclick="resetQuiz()">🔄 Ulangi Uji Pemahaman</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const qObj = QUIZ_QUESTIONS[quizState.idx];
+      const pct = ((quizState.idx) / QUIZ_QUESTIONS.length) * 100;
+
+      container.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem; font-size:0.86rem; color:var(--text-muted);">
+          <span>Pertanyaan ${quizState.idx + 1} dari ${QUIZ_QUESTIONS.length}</span>
+          <span>Skor sementara: <strong style="color:var(--emerald)">${quizState.score}</strong></span>
+        </div>
+        <div class="progress-bar-outer" style="margin-bottom:1.15rem;">
+          <div class="progress-bar-inner" style="width:${pct}%"></div>
+        </div>
+        <h3 style="font-size:1.12rem; margin-bottom:1rem;">${qObj.q}</h3>
+        <div id="quizOptionsBox">
+          ${qObj.opts.map((opt, i) => `
+            <button class="quiz-option" onclick="selectQuizOption(${i})">
+              <span class="badge badge-cyan">${String.fromCharCode(65 + i)}</span>
+              <span>${opt}</span>
+            </button>
+          `).join('')}
+        </div>
+        <div id="quizFeedbackBox"></div>
+      `;
+    }
+
+    function selectQuizOption(choice) {
+      if (quizState.answered) return;
+      quizState.answered = true;
+      const qObj = QUIZ_QUESTIONS[quizState.idx];
+      const buttons = document.querySelectorAll('#quizOptionsBox .quiz-option');
+
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === qObj.ans) btn.classList.add('correct');
+        else if (idx === choice) btn.classList.add('wrong');
+      });
+
+      const isRight = choice === qObj.ans;
+      if (isRight) quizState.score++;
+
+      document.getElementById('quizFeedbackBox').innerHTML = `
+        <div class="feedback-banner ${isRight ? 'feedback-ok' : 'feedback-err'}">
+          <strong>${isRight ? '✅ Benar!' : '❌ Kurang tepat!'}</strong> ${qObj.exp}
+        </div>
+        <button class="btn btn-primary" style="width:100%; margin-top:0.85rem;" onclick="nextQuizQuestion()">
+          ${quizState.idx + 1 < QUIZ_QUESTIONS.length ? '➡️ Pertanyaan Berikutnya' : '🏁 Lihat Hasil Akhir'}
+        </button>
+      `;
+    }
+
+    function nextQuizQuestion() {
+      quizState.idx++;
+      quizState.answered = false;
+      if (quizState.idx >= QUIZ_QUESTIONS.length) {
+        quizState.finished = true;
+        if (state.quizBestScore === null || quizState.score > state.quizBestScore) {
+          state.quizBestScore = quizState.score;
+          state.xp += 30;
+          saveState(true);
+        }
+      }
+      renderQuiz();
+    }
+
+    /* =========================================================================
+       6. GAME ADVENTURE: PETUALANGAN NEGERI KOORDINAT
+       ========================================================================= */
+    const LEVELS = [
+      {
+        id: 1,
+        name: 'Lembah Angin Translasi',
+        icon: '🍃',
+        enemy: 'Slime & Golem Vektor',
+        desc: 'Kuasai mantra pergeseran T(a, b) untuk menyeberangi jurang lembah dan mengalahkan Slime Vektor.',
+        stages: 4,
+        xpReward: 100,
+        boss: false
+      },
+      {
+        id: 2,
+        name: 'Danau Cermin Sumbu',
+        icon: '🌊',
+        enemy: 'Peri Sumbu-X & Sumbu-Y',
+        desc: 'Air danau memantulkan bayangan! Gunakan refleksi terhadap Sumbu-X, Sumbu-Y, dan titik asal O(0,0).',
+        stages: 4,
+        xpReward: 130,
+        boss: false
+      },
+      {
+        id: 3,
+        name: 'Kuil Diagonal Kristal',
+        icon: '💎',
+        enemy: 'Penjaga Prisma y = ±x',
+        desc: 'Pecahkan teka-teki cermin miring y = x dan y = -x di dalam labirin kristal kuno.',
+        stages: 4,
+        xpReward: 160,
+        boss: false
+      },
+      {
+        id: 4,
+        name: 'Menara Garis Sejajar',
+        icon: '🗼',
+        enemy: 'Arsitek Bayangan x=h & y=k',
+        desc: 'Cermin tidak lagi di sumbu utama! Hadapi sihir refleksi garis x = h dan y = k.',
+        stages: 4,
+        xpReward: 190,
+        boss: false
+      },
+      {
+        id: 5,
+        name: 'Kastil Raja Transformasi',
+        icon: '🏰',
+        enemy: 'BOSS: Raja Komposisi',
+        desc: 'Pertarungan final! Gabungkan Translasi dan Refleksi secara berurutan (2 langkah) untuk mengalahkan sang Raja.',
+        stages: 5,
+        xpReward: 260,
+        boss: true
+      }
+    ];
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function generateQuestionForStage(levelId, stageIndex) {
+      // Pastikan seluruh titik awal & bayangan berada di dalam rentang [-8, 8] agar selalu bisa diklik di grid!
+      let x, y, nx, ny, a, b, mirrorType, param = 0;
+
+      if (levelId === 1) {
+        // Translasi
+        do {
+          x = randInt(-5, 5);
+          y = randInt(-5, 5);
+          a = randInt(-5, 5);
+          b = randInt(-5, 5);
+          nx = x + a;
+          ny = y + b;
+        } while ((a === 0 && b === 0) || Math.abs(nx) > 8 || Math.abs(ny) > 8);
+
+        return {
+          mode: 'translasi',
+          x, y, a, b, nx, ny,
+          narrative: stageIndex === 3
+            ? 'Golem Vektor menghadang jembatan portal! Hitung koordinat tujuan teleportasi untuk menghancurkan perisainya!'
+            : 'Seekor monster angin muncul! Geser posisimu dengan vektor translasi yang tepat.',
+          spellBadge: `⚡ Mantra Translasi T(${a}, ${b})`,
+          prompt: `Posisimu berada di titik A(${x}, ${y}). Lakukan translasi oleh vektor T(${a}, ${b}). Di manakah koordinat bayangan A'?`,
+          hint: `Gunakan rumus (x + a, y + b) → (${x} + (${a}), ${y} + (${b})).`,
+          explanation: `A' = (${x} + (${a}), ${y} + (${b})) = (${nx}, ${ny}).`
+        };
+      }
+
+      if (levelId === 2) {
+        // Refleksi Sumbu-X, Sumbu-Y, Origin
+        const types = ['x_axis', 'y_axis', 'origin', 'x_axis'];
+        mirrorType = types[stageIndex % types.length];
+        do {
+          x = randInt(-7, 7);
+          y = randInt(-7, 7);
+        } while (x === 0 || y === 0);
+
+        const res = computeReflection(x, y, mirrorType, 0);
+        nx = res.nx; ny = res.ny;
+
+        const nameMap = {
+          x_axis: 'Sumbu-X',
+          y_axis: 'Sumbu-Y',
+          origin: 'Titik Asal O(0, 0)'
+        };
+        const hintMap = {
+          x_axis: 'Sumbu-X mengubah tanda koordinat y: (x, y) → (x, -y).',
+          y_axis: 'Sumbu-Y mengubah tanda koordinat x: (x, y) → (-x, y).',
+          origin: 'Titik Asal O(0,0) membalik tanda keduanya: (x, y) → (-x, -y).'
+        };
+
+        return {
+          mode: 'refleksi',
+          mirrorType, param: 0,
+          x, y, nx, ny,
+          narrative: stageIndex === 3
+            ? 'Penjaga Danau memanggil pusaran bayangan! Pantulkan mantramu tepat ke koordinat cermin!'
+            : 'Permukaan danau memantulkan energi sihirmu. Temukan titik pantulan yang tepat!',
+          spellBadge: `🪞 Refleksi ${nameMap[mirrorType]}`,
+          prompt: `Titik A(${x}, ${y}) dicerminkan terhadap ${nameMap[mirrorType]}. Tentukan koordinat bayangan A'!`,
+          hint: hintMap[mirrorType],
+          explanation: `A(${x}, ${y}) dicerminkan terhadap ${nameMap[mirrorType]} menghasilkan A'(${nx}, ${ny}).`
+        };
+      }
+
+      if (levelId === 3) {
+        // Refleksi y = x dan y = -x
+        mirrorType = stageIndex % 2 === 0 ? 'y_eq_x' : 'y_eq_negx';
+        do {
+          x = randInt(-7, 7);
+          y = randInt(-7, 7);
+        } while (x === y || x === -y);
+
+        const res = computeReflection(x, y, mirrorType, 0);
+        nx = res.nx; ny = res.ny;
+        const label = mirrorType === 'y_eq_x' ? 'garis y = x' : 'garis y = -x';
+
+        return {
+          mode: 'refleksi',
+          mirrorType, param: 0,
+          x, y, nx, ny,
+          narrative: 'Prisma kristal kuil membelokkan cahaya secara diagonal! Bidik sasaran pantulannya!',
+          spellBadge: `💎 Refleksi ${label}`,
+          prompt: `Titik A(${x}, ${y}) dicerminkan terhadap ${label}. Di manakah koordinat A'?`,
+          hint: mirrorType === 'y_eq_x'
+            ? 'Cermin y = x menukar posisi x dan y: (x, y) → (y, x).'
+            : 'Cermin y = -x menukar posisi sekaligus membalik tanda: (x, y) → (-y, -x).',
+          explanation: `A(${x}, ${y}) terhadap ${label} menghasilkan A'(${nx}, ${ny}).`
+        };
+      }
+
+      if (levelId === 4) {
+        // Refleksi x = h dan y = k
+        mirrorType = stageIndex % 2 === 0 ? 'x_eq_h' : 'y_eq_k';
+        do {
+          x = randInt(-5, 5);
+          y = randInt(-5, 5);
+          param = randInt(-3, 3);
+          const res = computeReflection(x, y, mirrorType, param);
+          nx = res.nx; ny = res.ny;
+        } while (
+          param === 0 ||
+          (mirrorType === 'x_eq_h' && x === param) ||
+          (mirrorType === 'y_eq_k' && y === param) ||
+          Math.abs(nx) > 8 || Math.abs(ny) > 8
+        );
+
+        const label = mirrorType === 'x_eq_h' ? `garis x = ${param}` : `garis y = ${param}`;
+        return {
+          mode: 'refleksi',
+          mirrorType, param,
+          x, y, nx, ny,
+          narrative: 'Arsitek Menara menggeser garis cermin menjauh dari sumbu utama. Tetap fokus pada jarak ke cermin!',
+          spellBadge: `🗼 Refleksi ${label}`,
+          prompt: `Titik A(${x}, ${y}) dicerminkan terhadap ${label}. Tentukan koordinat bayangan A'!`,
+          hint: mirrorType === 'x_eq_h'
+            ? `Rumus x = h adalah (2h - x, y) → (2(${param}) - (${x}), ${y}).`
+            : `Rumus y = k adalah (x, 2k - y) → (${x}, 2(${param}) - (${y})).`,
+          explanation: mirrorType === 'x_eq_h'
+            ? `x' = 2(${param}) - (${x}) = ${nx}, y' = ${y} → A'(${nx}, ${ny}).`
+            : `x' = ${x}, y' = 2(${param}) - (${y}) = ${ny} → A'(${nx}, ${ny}).`
+        };
+      }
+
+      // Level 5: Komposisi 2 Langkah (Translasi + Refleksi atau Refleksi + Translasi)
+      const reflChoices = ['x_axis', 'y_axis', 'y_eq_x', 'y_eq_negx'];
+      mirrorType = reflChoices[stageIndex % reflChoices.length];
+      const reflNames = {
+        x_axis: 'Sumbu-X',
+        y_axis: 'Sumbu-Y',
+        y_eq_x: 'garis y = x',
+        y_eq_negx: 'garis y = -x'
+      };
+
+      let midX, midY;
+      do {
+        x = randInt(-5, 5);
+        y = randInt(-5, 5);
+        a = randInt(-3, 3);
+        b = randInt(-3, 3);
+        midX = x + a;
+        midY = y + b;
+        const r = computeReflection(midX, midY, mirrorType, 0);
+        nx = r.nx; ny = r.ny;
+      } while ((a === 0 && b === 0) || Math.abs(midX) > 7 || Math.abs(midY) > 7 || Math.abs(nx) > 8 || Math.abs(ny) > 8);
+
+      return {
+        mode: 'komposisi',
+        mirrorType, param: 0,
+        x, y, a, b, midX, midY, nx, ny,
+        narrative: stageIndex === 4
+          ? 'SERANGAN TERAKHIR! Raja Transformasi mengerahkan sihir ganda! Selesaikan komposisi untuk menghancurkan mahkotanya!'
+          : 'Raja Transformasi menggabungkan mantra Translasi lalu Refleksi!',
+        spellBadge: `👑 Komposisi: T(${a},${b}) → ${reflNames[mirrorType]}`,
+        prompt: `Titik A(${x}, ${y}) ditranslasikan oleh T(${a}, ${b}), KEMUDIAN hasilnya dicerminkan terhadap ${reflNames[mirrorType]}. Tentukan koordinat bayangan akhir A''!`,
+        hint: `Langkah 1: A' = (${x} + (${a}), ${y} + (${b})) = (${midX}, ${midY}). Langkah 2: Cerminkan (${midX}, ${midY}) terhadap ${reflNames[mirrorType]}.`,
+        explanation: `1) Translasi: A(${x},${y}) → A'(${midX},${midY}). 2) Refleksi ${reflNames[mirrorType]}: A'(${midX},${midY}) → A''(${nx},${ny}).`
+      };
+    }
+
+    function toggleFreeMode() {
+      state.freeMode = document.getElementById('toggleUnlockAll').checked;
+      saveState();
+      renderGameWorld();
+    }
+
+    function renderGameWorld() {
+      document.getElementById('gameWorldView').style.display = 'block';
+      document.getElementById('gameArenaView').style.display = 'none';
+      document.getElementById('gameResultView').style.display = 'none';
+      document.getElementById('toggleUnlockAll').checked = state.freeMode;
+
+      // Resume banner
+      const resumeBanner = document.getElementById('resumeBanner');
+      if (state.activeRun) {
+        const lvl = LEVELS.find(l => l.id === state.activeRun.levelId);
+        resumeBanner.style.display = 'flex';
+        document.getElementById('resumeBannerText').textContent =
+          `${lvl.icon} ${lvl.name} — Tahap ${state.activeRun.stageIndex + 1} dari ${lvl.stages} (Sisa HP: ${state.activeRun.heroHP}/3)`;
+      } else {
+        resumeBanner.style.display = 'none';
+      }
+
+      const grid = document.getElementById('worldMapGrid');
+      grid.innerHTML = LEVELS.map(lvl => {
+        const isUnlocked = state.freeMode || lvl.id <= state.unlockedLevel;
+        const stat = state.levelStats[lvl.id] || { stars: 0, completed: false };
+        const starsStr = '★'.repeat(stat.stars) + '☆'.repeat(3 - stat.stars);
+
+        return `
+          <div class="level-card ${!isUnlocked ? 'locked' : ''} ${lvl.boss ? 'boss' : ''}">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.45rem;">
+                <span class="badge ${lvl.boss ? 'badge-amber' : 'badge-cyan'}">Level ${lvl.id} ${lvl.boss ? '• FINAL BOSS' : ''}</span>
+                <span class="stars">${starsStr}</span>
+              </div>
+              <h3 style="font-size:1.15rem; margin-bottom:0.35rem;">${lvl.icon} ${lvl.name}</h3>
+              <div style="font-size:0.8rem; color:#fda4af; font-weight:700; margin-bottom:0.45rem;">👾 ${lvl.enemy}</div>
+              <p style="font-size:0.86rem; color:var(--text-muted);">${lvl.desc}</p>
+            </div>
+            <div>
+              <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:0.55rem;">
+                ${lvl.stages} Tahap • Hadiah hingga +${lvl.xpReward} XP
+              </div>
+              <button class="btn ${lvl.boss ? 'btn-amber' : 'btn-primary'}" style="width:100%;"
+                ${!isUnlocked ? 'disabled' : ''}
+                onclick="startLevel(${lvl.id})">
+                ${!isUnlocked ? '🔒 Terkunci' : (stat.completed ? '🔄 Mainkan Lagi' : '⚔️ Masuki Level')}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function startLevel(levelId) {
+      const lvl = LEVELS.find(l => l.id === levelId);
+      state.activeRun = {
+        levelId,
+        stageIndex: 0,
+        heroHP: 3,
+        maxHeroHP: 3,
+        enemyHP: lvl.stages,
+        maxEnemyHP: lvl.stages,
+        correctCount: 0,
+        stageResolved: false,
+        lastWasCorrect: false,
+        selectedX: null,
+        selectedY: null,
+        question: generateQuestionForStage(levelId, 0)
+      };
+      saveState();
+      enterArena();
+    }
+
+    function resumeActiveRun() {
+      if (!state.activeRun) return;
+      enterArena();
+    }
+
+    function abandonActiveRun() {
+      if (confirm('Batalkan pertarungan yang sedang berlangsung?')) {
+        state.activeRun = null;
+        saveState();
+        renderGameWorld();
+      }
+    }
+
+    function saveAndExitToMap() {
+      saveState(true);
+      renderGameWorld();
+    }
+
+    function returnToWorldMap() {
+      renderGameWorld();
+    }
+
+    let lastPlayedLevelId = 1;
+    function retryCurrentLevel() {
+      startLevel(lastPlayedLevelId);
+    }
+
+    const gameCanvas = document.getElementById('gameCanvas');
+    const gameCtx = gameCanvas.getContext('2d');
+
+    function enterArena() {
+      const run = state.activeRun;
+      const lvl = LEVELS.find(l => l.id === run.levelId);
+      lastPlayedLevelId = lvl.id;
+
+      document.getElementById('gameWorldView').style.display = 'none';
+      document.getElementById('gameResultView').style.display = 'none';
+      document.getElementById('gameArenaView').style.display = 'block';
+
+      document.getElementById('arenaLevelBadge').textContent = `${lvl.icon} Level ${lvl.id}: ${lvl.name}`;
+      document.getElementById('arenaStageBadge').textContent = `Tahap ${run.stageIndex + 1} / ${lvl.stages}`;
+
+      document.getElementById('hudHeroName').textContent = `${state.avatar} ${state.heroName}`;
+      document.getElementById('hudHeroHP').textContent = `HP ${run.heroHP} / ${run.maxHeroHP}`;
+      document.getElementById('hudHeroHPBar').style.width = `${(run.heroHP / run.maxHeroHP) * 100}%`;
+
+      document.getElementById('hudEnemyName').textContent = `👾 ${lvl.enemy}`;
+      document.getElementById('hudEnemyHP').textContent = `Musuh ${run.enemyHP} / ${run.maxEnemyHP}`;
+      document.getElementById('hudEnemyHPBar').style.width = `${(run.enemyHP / run.maxEnemyHP) * 100}%`;
+
+      const q = run.question;
+      document.getElementById('arenaEnemyTitle').textContent = lvl.enemy;
+      document.getElementById('arenaNarrative').textContent = q.narrative;
+      document.getElementById('arenaSpellType').textContent = q.spellBadge;
+      document.getElementById('arenaQuestionText').textContent = q.prompt;
+
+      document.getElementById('ansX').value = run.selectedX !== null ? run.selectedX : '';
+      document.getElementById('ansY').value = run.selectedY !== null ? run.selectedY : '';
+      document.getElementById('arenaHintBox').style.display = 'none';
+
+      const fb = document.getElementById('arenaFeedback');
+      const nextBtn = document.getElementById('btnNextStage');
+      const castBtn = document.getElementById('btnCastSpell');
+
+      if (run.stageResolved) {
+        castBtn.disabled = true;
+        fb.style.display = 'block';
+        fb.className = `feedback-banner ${run.lastWasCorrect ? 'feedback-ok' : 'feedback-err'}`;
+        fb.innerHTML = run.lastWasCorrect
+          ? `<strong>💥 Serangan Kritis!</strong> Jawaban benar: ${q.explanation}`
+          : `<strong>💔 Terkena Serangan Balik! (-1 HP)</strong> ${q.explanation}`;
+        nextBtn.style.display = 'block';
+        nextBtn.textContent = (run.heroHP <= 0 || run.stageIndex + 1 >= lvl.stages)
+          ? '🏁 Lihat Hasil Pertarungan'
+          : '➡️ Lanjut ke Tahap Berikutnya';
+      } else {
+        castBtn.disabled = false;
+        fb.style.display = 'none';
+        nextBtn.style.display = 'none';
+      }
+
+      drawArenaCanvas();
+    }
+
+    function drawArenaCanvas() {
+      const run = state.activeRun;
+      if (!run) return;
+      const q = run.question;
+      drawBaseGrid(gameCtx, gameCanvas);
+
+      // Gambar garis cermin untuk Refleksi & Komposisi (pada komposisi ditampilkan garis cermin tahap 2)
+      if (q.mode === 'refleksi' || q.mode === 'komposisi') {
+        drawMirrorLine(gameCtx, gameCanvas, q.mirrorType, q.param || 0);
+      }
+
+      // Titik awal
+      drawPoint(gameCtx, gameCanvas, q.x, q.y, '#38bdf8', `A(${q.x},${q.y})`);
+
+      // Bidikan user
+      if (run.selectedX !== null && run.selectedY !== null) {
+        drawPoint(gameCtx, gameCanvas, run.selectedX, run.selectedY, '#a855f7', `Target(${run.selectedX},${run.selectedY})`, 6);
+      }
+
+      // Jika sudah dijawab, tampilkan animasi garis transformasi & titik jawaban benar
+      if (run.stageResolved) {
+        if (q.mode === 'translasi') {
+          drawArrow(gameCtx, gameCanvas, q.x, q.y, q.nx, q.ny, '#22c55e');
+        } else if (q.mode === 'refleksi') {
+          drawDashedConnector(gameCtx, gameCanvas, q.x, q.y, q.nx, q.ny, '#22c55e');
+        } else if (q.mode === 'komposisi') {
+          drawArrow(gameCtx, gameCanvas, q.x, q.y, q.midX, q.midY, '#fbbf24', true);
+          drawPoint(gameCtx, gameCanvas, q.midX, q.midY, '#fbbf24', `A'(${q.midX},${q.midY})`, 5);
+          drawDashedConnector(gameCtx, gameCanvas, q.midX, q.midY, q.nx, q.ny, '#22c55e');
+        }
+        drawPoint(gameCtx, gameCanvas, q.nx, q.ny, '#22c55e', `Benar(${q.nx},${q.ny})`);
+      }
+    }
+
+    // Klik pada Game Canvas mengisi target koordinat
+    gameCanvas.addEventListener('click', (e) => {
+      const run = state.activeRun;
+      if (!run || run.stageResolved) return;
+      const { x, y } = pixelToCoord(gameCanvas, e.clientX, e.clientY);
+      run.selectedX = x;
+      run.selectedY = y;
+      document.getElementById('ansX').value = x;
+      document.getElementById('ansY').value = y;
+      drawArenaCanvas();
+    });
+
+    // Sinkronisasi input manual dengan bidikan di Canvas
+    ['ansX', 'ansY'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => {
+        const run = state.activeRun;
+        if (!run || run.stageResolved) return;
+        const vx = document.getElementById('ansX').value;
+        const vy = document.getElementById('ansY').value;
+        if (vx !== '' && vy !== '') {
+          run.selectedX = Number(vx);
+          run.selectedY = Number(vy);
+        } else {
+          run.selectedX = null;
+          run.selectedY = null;
+        }
+        drawArenaCanvas();
+      });
+    });
+
+    function showGameHint() {
+      const box = document.getElementById('arenaHintBox');
+      box.textContent = '💡 ' + state.activeRun.question.hint;
+      box.style.display = 'block';
+    }
+
+    function submitGameAnswer() {
+      const run = state.activeRun;
+      if (!run || run.stageResolved) return;
+
+      const rawX = document.getElementById('ansX').value;
+      const rawY = document.getElementById('ansY').value;
+      if (rawX === '' || rawY === '') {
+        alert('Klik titik pada peta Kartesius atau isi koordinat x\' dan y\' terlebih dahulu!');
+        return;
+      }
+
+      const ux = Number(rawX);
+      const uy = Number(rawY);
+      const q = run.question;
+      const isCorrect = (ux === q.nx && uy === q.ny);
+
+      run.selectedX = ux;
+      run.selectedY = uy;
+      run.stageResolved = true;
+      run.lastWasCorrect = isCorrect;
+
+      if (isCorrect) {
+        run.correctCount++;
+        run.enemyHP = Math.max(0, run.enemyHP - 1);
+      } else {
+        run.heroHP = Math.max(0, run.heroHP - 1);
+      }
+
+      saveState();
+      enterArena();
+    }
+
+    function advanceGameStage() {
+      const run = state.activeRun;
+      const lvl = LEVELS.find(l => l.id === run.levelId);
+
+      // Cek apakah kalah atau selesai seluruh stage
+      if (run.heroHP <= 0 || run.stageIndex + 1 >= lvl.stages) {
+        finishLevelRun();
+        return;
+      }
+
+      run.stageIndex++;
+      run.stageResolved = false;
+      run.lastWasCorrect = false;
+      run.selectedX = null;
+      run.selectedY = null;
+      run.question = generateQuestionForStage(lvl.id, run.stageIndex);
+      saveState();
+      enterArena();
+    }
+
+    function finishLevelRun() {
+      const run = state.activeRun;
+      const lvl = LEVELS.find(l => l.id === run.levelId);
+      const won = run.heroHP > 0;
+
+      let stars = 0;
+      if (won) {
+        if (run.heroHP === 3 && run.correctCount === lvl.stages) stars = 3;
+        else if (run.correctCount >= Math.ceil(lvl.stages * 0.6)) stars = 2;
+        else stars = 1;
+      }
+
+      const earnedXP = won ? Math.round((run.correctCount / lvl.stages) * lvl.xpReward) : run.correctCount * 15;
+      state.xp += earnedXP;
+
+      if (won) {
+        const prev = state.levelStats[lvl.id] || { stars: 0, completed: false, bestCorrect: 0 };
+        state.levelStats[lvl.id] = {
+          stars: Math.max(prev.stars, stars),
+          completed: true,
+          bestCorrect: Math.max(prev.bestCorrect, run.correctCount)
+        };
+        if (lvl.id >= state.unlockedLevel && lvl.id < LEVELS.length) {
+          state.unlockedLevel = lvl.id + 1;
+        }
+      }
+
+      const finalCorrect = run.correctCount;
+      state.activeRun = null;
+      saveState(true);
+
+      // Tampilkan layar hasil
+      document.getElementById('gameArenaView').style.display = 'none';
+      document.getElementById('gameResultView').style.display = 'block';
+
+      document.getElementById('resIcon').textContent = won ? (lvl.boss ? '👑' : '🏆') : '💀';
+      document.getElementById('resTitle').textContent = won ? `${lvl.name} Ditaklukkan!` : 'Petualangan Terhenti!';
+      document.getElementById('resStars').textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
+      document.getElementById('resDesc').textContent = won
+        ? (lvl.id < LEVELS.length
+            ? `Luar biasa! Jalan menuju Level ${lvl.id + 1} kini telah terbuka!`
+            : 'Selamat! Kamu telah mengalahkan Raja Transformasi dan memulihkan Kristal Kartesius!')
+        : 'HP kamu habis! Jangan menyerah, pelajari kembali pembahasan atau kunjungi Lab Konsep lalu coba lagi.';
+      document.getElementById('resCorrect').textContent = `${finalCorrect} / ${lvl.stages}`;
+      document.getElementById('resXP').textContent = `+${earnedXP} XP`;
+    }
+
+    /* =========================================================================
+       7. INISIALISASI AWAL
+       ========================================================================= */
+    updateSavePill();
+    updateHomeDashboard();
+    updateLab();
+  </script>
+</body>
+</html>
